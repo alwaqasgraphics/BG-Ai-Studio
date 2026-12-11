@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>BG Studio AI — Creative Tools</title>
+<style>
+:root{--bg:#090b12;--panel:#111522;--panel2:#171d2d;--line:#283149;--text:#f4f6ff;--muted:#9ba5bd;--accent:#8b5cf6;--accent2:#22d3ee;--good:#34d399;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#25204a 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}.app{min-height:100vh;display:grid;grid-template-columns:260px 1fr}.sidebar{background:rgba(12,15,25,.92);border-right:1px solid var(--line);padding:24px 16px;position:sticky;top:0;height:100vh;overflow:auto}.brand{display:flex;align-items:center;gap:12px;padding:4px 10px 28px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;font-weight:900;color:white;font-size:19px;box-shadow:0 8px 30px #8b5cf644}.brand b{display:block;font-size:17px;letter-spacing:.2px}.brand small{color:var(--muted);font-size:11px;letter-spacing:1.6px}.nav-label{font-size:10px;color:#77829b;letter-spacing:1.8px;font-weight:800;padding:12px 12px 8px}.nav{display:grid;gap:5px}.nav button{border:0;color:#aeb8ce;background:transparent;text-align:left;padding:11px 12px;border-radius:12px;display:flex;align-items:center;gap:12px;font-weight:600}.nav button:hover,.nav button.active{background:linear-gradient(90deg,#8b5cf626,#22d3ee0d);color:white}.nav .ico{width:22px;text-align:center;font-size:17px}.side-note{margin:28px 5px 0;padding:15px;border:1px solid var(--line);border-radius:15px;background:#ffffff05;color:var(--muted);font-size:12px}.side-note b{color:#d8d2ff;display:block;margin-bottom:5px}
+main{padding:30px clamp(18px,4vw,54px) 60px;max-width:1500px;width:100%;margin:auto}.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:30px}.crumb{color:var(--muted);font-size:13px}.pill{border:1px solid #285a50;background:#103329;color:#7df0c4;padding:7px 12px;border-radius:99px;font-size:12px;font-weight:700}.hero{padding:34px;border:1px solid #343050;border-radius:24px;background:linear-gradient(115deg,#201a3c 0%,#151c31 58%,#102b35 100%);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:280px;height:280px;border-radius:50%;background:#8b5cf626;filter:blur(8px);right:-60px;top:-110px}.hero h1{font-size:clamp(29px,4vw,46px);line-height:1.08;margin:0 0 12px;max-width:650px;letter-spacing:-1.5px}.gradient{background:linear-gradient(90deg,#c4a7ff,#6ee7f9);-webkit-background-clip:text;background-clip:text;color:transparent}.hero p{color:#bdc6dc;max-width:620px;margin:0 0 20px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}.btn{border:0;border-radius:12px;padding:11px 16px;font-weight:750;background:linear-gradient(100deg,var(--accent),#5b7cfa);color:white;box-shadow:0 8px 25px #7352e533}.btn.secondary{background:#ffffff0b;border:1px solid #ffffff24;box-shadow:none;color:#e5e9f5}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:30px 0 15px}.section-head h2{margin:0;font-size:21px}.section-head p{margin:3px 0 0;color:var(--muted);font-size:13px}.search{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 13px;color:white;max-width:230px;width:100%;outline:none}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.tool-card{background:linear-gradient(150deg,#151b2a,#101522);border:1px solid var(--line);border-radius:17px;padding:18px;text-align:left;color:inherit;transition:.2s;min-height:150px}.tool-card:hover{transform:translateY(-3px);border-color:#7560c8;box-shadow:0 12px 30px #0005}.tool-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#8b5cf622;font-size:21px;margin-bottom:13px}.tool-card h3{margin:0 0 5px;font-size:15px}.tool-card p{margin:0;color:var(--muted);font-size:12px}.tag{display:inline-block;color:#83e9ce;font-size:10px;font-weight:800;margin-top:12px;letter-spacing:.7px;text-transform:uppercase}
+.view{display:none}.view.active{display:block}.page-title{font-size:30px;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 22px}.workbench{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:17px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;min-width:0}.panel h3{margin:0 0 14px;font-size:16px}.field{display:grid;gap:7px;margin:13px 0}.field label{font-size:12px;color:#b8c2d7;font-weight:700}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#0b101b;color:white;outline:none}.field textarea{min-height:130px;resize:vertical}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:100px}.drop{border:1px dashed #59627c;border-radius:15px;padding:28px 16px;text-align:center;color:var(--muted);background:#ffffff04}.drop input{max-width:100%;margin-top:12px}.preview{min-height:210px;border:1px dashed #3b4560;border-radius:14px;display:grid;place-items:center;padding:15px;color:var(--muted);text-align:center;overflow:hidden}.preview img{max-width:100%;max-height:330px;object-fit:contain;border-radius:10px}.result{background:#0b101b;border:1px solid var(--line);border-radius:12px;padding:13px;color:#dce4f7;overflow-wrap:anywhere;min-height:45px}.hint{font-size:12px;color:var(--muted)}.notice{padding:12px 14px;border-radius:12px;background:#29233e;border:1px solid #514477;color:#d7ccff;font-size:12px;margin:12px 0}.swatches{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.swatch{height:95px;border-radius:12px;display:flex;align-items:end;justify-content:center;padding:6px;color:white;text-shadow:0 1px 5px #000;font-size:10px;font-weight:800}.gradient-box{height:130px;border-radius:14px;border:1px solid var(--line)}.footer{margin-top:36px;border-top:1px solid var(--line);padding-top:18px;color:#78839c;font-size:12px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.app{grid-template-columns:220px 1fr}.workbench{grid-template-columns:1fr}}
+@media(max-width:700px){.app{display:block}.sidebar{height:auto;position:relative;padding:13px 14px;border-right:0;border-bottom:1px solid var(--line)}.brand{padding:0 4px 12px}.nav-label,.side-note{display:none}.nav{display:flex;overflow-x:auto;padding-bottom:3px}.nav button{white-space:nowrap;padding:9px 11px;font-size:12px}.nav button .ico{display:none}main{padding:20px 14px 40px}.topbar{margin-bottom:18px}.hero{padding:24px 20px}.grid{grid-template-columns:1fr 1fr;gap:10px}.tool-card{padding:14px;min-height:145px}.section-head{align-items:start;flex-direction:column}.search{max-width:none}.swatches{grid-template-columns:repeat(5,1fr)}}
+@media(max-width:390px){.grid{grid-template-columns:1fr}.pill{font-size:10px}.swatch{height:76px}}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+ <div class="brand"><div class="logo">BG</div><div><b>BG Studio AI</b><small>CREATIVE TOOLKIT</small></div></div>
+ <div class="nav-label">WORKSPACE</div>
+ <nav class="nav">
+  <button class="active" data-view="home"><span class="ico">⌂</span>Dashboard</button>
+  <button data-view="image"><span class="ico">▧</span>Image tools</button>
+  <button data-view="text"><span class="ico">✎</span>Text tools</button>
+  <button data-view="qr"><span class="ico">▦</span>QR generator</button>
+  <button data-view="design"><span class="ico">◈</span>Color & design</button>
+  <button data-view="contact"><span class="ico">✉</span>Contact us</button>
+ </nav>
+ <div class="side-note"><b>✦ Free toolkit</b>Tools run in your browser. Your images and text stay on your device for the tools included in this starter version.</div>
+</aside>
+<main>
+ <div class="topbar"><div class="crumb">Workspace / <span id="crumb">Dashboard</span></div><span class="pill">● FREE PLAN · Rs. 0 API</span></div>
+
+ <section class="view active" id="home">
+  <div class="hero"><h1>Create more.<br><span class="gradient">Pay less. Make it happen.</span></h1><p>Your all-in-one creative workspace for quick image editing, text utilities, QR codes and design helpers. No paid API key required.</p><div class="hero-actions"><button class="btn" onclick="showView('image')">Explore image tools →</button><button class="btn secondary" onclick="showView('text')">Open text tools</button></div></div>
+  <div class="section-head"><div><h2>Popular tools</h2><p>Choose a tool to get started.</p></div><input class="search" id="search" placeholder="Search tools..." oninput="filterCards()"></div>
+  <div class="grid" id="toolGrid">
+   <button class="tool-card" data-name="image compressor" onclick="showView('image')"><div class="tool-icon">🗜️</div><h3>Image Compressor</h3><p>Reduce image file size in your browser.</p><span class="tag">No API</span></button>
+   <button class="tool-card" data-name="image resizer" onclick="showView('image')"><div class="tool-icon">↗️</div><h3>Image Resizer</h3><p>Resize images to custom dimensions.</p><span class="tag">No API</span></button>
+   <button class="tool-card" data-name="image filters" onclick="showView('image')"><div class="tool-icon">🎨</div><h3>Image Filters</h3><p>Adjust brightness, contrast and saturation.</p><span class="tag">No API</span></button>
+   <button class="tool-card" data-name="qr code generator" onclick="showView('qr')"><div class="tool-icon">▦</div><h3>QR Code Generator</h3><p>Create a QR code from text or a link.</p><span class="tag">Free library</span></button>
+   <button class="tool-card" data-name="word counter" onclick="showView('text')"><div class="tool-icon">🔤</div><h3>Word Counter</h3><p>Count words, characters and reading time.</p><span class="tag">No API</span></button>
+   <button class="tool-card" data-name="password generator" onclick="showView('text')"><div class="tool-icon">🔐</div><h3>Password Generator</h3><p>Generate a strong random password.</p><span class="tag">No API</span></button>
+   <button class="tool-card" data-name="color palette" onclick="showView('design')"><div class="tool-icon">🌈</div><h3>Color Palette</h3><p>Generate five harmonious colors.</p><span class="tag">No API</span></button>
+   <button class="tool-card" data-name="gradient maker" onclick="showView('design')"><div class="tool-icon">◒</div><h3>Gradient Maker</h3><p>Build and copy CSS gradients.</p><span class="tag">No API</span></button>
+   <button class="tool-card" data-name="text case converter" onclick="showView('text')"><div class="tool-icon">Aa</div><h3>Text Case Converter</h3><p>Convert text to upper, lower or title case.</p><span class="tag">No API</span></button>
+  </div>
+  <div class="footer"><span>© 2026 BG Studio AI</span><span>Made for creators · Starter edition</span></div>
+ </section>
+
+ <section class="view" id="image">
+  <h1 class="page-title">Image Studio</h1><p class="sub">Compress, resize and adjust images locally in your browser.</p>
+  <div class="workbench">
+   <div class="panel"><h3>1. Upload image</h3><div class="drop">Drop an image here or choose a file<br><input type="file" id="imgFile" accept="image/*" onchange="loadImage(event)"></div><div class="field"><label>Preview</label><div class="preview" id="imgPreview">Your image preview will appear here.</div></div></div>
+   <div class="panel"><h3>2. Edit & export</h3>
+    <div class="field"><label>Tool</label><select id="imgAction"><option value="compress">Compress image</option><option value="resize">Resize image</option><option value="filter">Apply filters</option></select></div>
+    <div id="compressFields"><div class="field"><label>Quality: <span id="qualityVal">80</span>%</label><input type="range" id="quality" min="10" max="100" value="80" oninput="qualityVal.textContent=this.value"></div><div class="hint">Exports as JPEG. Transparent areas may become white.</div></div>
+    <div id="resizeFields" style="display:none"><div class="row"><div class="field"><label>Width (px)</label><input type="number" id="resizeW" min="1" max="8000" value="800"></div><div class="field"><label>Height (px)</label><input type="number" id="resizeH" min="1" max="8000" value="600"></div></div><label class="hint"><input type="checkbox" id="keepRatio" checked> Keep aspect ratio</label></div>
+    <div id="filterFields" style="display:none"><div class="field"><label>Brightness <span id="brightVal">100</span>%</label><input type="range" id="bright" min="0" max="200" value="100" oninput="brightVal.textContent=this.value"></div><div class="field"><label>Contrast <span id="contrastVal">100</span>%</label><input type="range" id="contrast" min="0" max="200" value="100" oninput="contrastVal.textContent=this.value"></div><div class="field"><label>Saturation <span id="satVal">100</span>%</label><input type="range" id="sat" min="0" max="200" value="100" oninput="satVal.textContent=this.value"></div></div>
+    <button class="btn" style="width:100%;margin-top:14px" onclick="processImage()">Process & download</button><p class="hint" id="imgStatus">Select an image to begin.</p>
+   </div>
+  </div>
+  <div class="notice">Privacy note: this starter image editor processes selected files on your device. It does not upload them to a server.</div>
+ </section>
+
+ <section class="view" id="text">
+  <h1 class="page-title">Text Toolkit</h1><p class="sub">Useful writing utilities with no AI API connection.</p>
+  <div class="workbench">
+   <div class="panel"><h3>Text workspace</h3><div class="field"><label>Your text</label><textarea id="textInput" placeholder="Type or paste your text here..." oninput="countText()"></textarea></div><div class="row"><div class="result" id="wordCount">Words: 0</div><div class="result" id="charCount">Characters: 0</div><div class="result" id="readTime">Reading: 0 min</div></div><div class="field"><label>Case converter</label><select id="caseMode"><option value="upper">UPPERCASE</option><option value="lower">lowercase</option><option value="title">Title Case</option><option value="sentence">Sentence case</option></select></div><button class="btn" onclick="convertCase()">Convert text</button> <button class="btn secondary" onclick="copyText()">Copy</button></div>
+   <div class="panel"><h3>Password Generator</h3><p class="hint">Create a random password directly in your browser.</p><div class="field"><label>Password length</label><input type="number" id="passLength" min="8" max="64" value="16"></div><div class="field"><label><input type="checkbox" id="passSymbols" checked> Include symbols</label></div><div class="result" id="passwordOut">Your password will appear here.</div><button class="btn" style="margin-top:12px" onclick="makePassword()">Generate password</button> <button class="btn secondary" onclick="copyPassword()">Copy</button></div>
+  </div>
+ </section>
+
+ <section class="view" id="qr">
+  <h1 class="page-title">QR Code Generator</h1><p class="sub">Turn a website link or short message into a QR code.</p>
+  <div class="workbench">
+   <div class="panel"><h3>QR content</h3><div class="field"><label>Text or URL</label><textarea id="qrText" placeholder="https://example.com"></textarea></div><button class="btn" onclick="makeQR()">Generate QR code</button><p class="hint">The QR library is loaded from a public CDN, so an internet connection is needed for this feature.</p></div>
+   <div class="panel"><h3>Your QR code</h3><div class="preview" id="qrOutput">QR code will appear here.</div><button class="btn secondary" style="margin-top:12px" onclick="downloadQR()">Download PNG</button></div>
+  </div>
+ </section>
+
+ <section class="view" id="design">
+  <h1 class="page-title">Color & Design Lab</h1><p class="sub">Generate color palettes and ready-to-use CSS gradients.</p>
+  <div class="workbench">
+   <div class="panel"><h3>Random color palette</h3><button class="btn" onclick="makePalette()">Generate palette</button><div class="swatches" id="swatches" style="margin-top:18px"><div class="swatch" style="background:#8b5cf6">#8B5CF6</div><div class="swatch" style="background:#22d3ee">#22D3EE</div><div class="swatch" style="background:#34d399">#34D399</div><div class="swatch" style="background:#f59e0b">#F59E0B</div><div class="swatch" style="background:#f472b6">#F472B6</div></div><p class="hint">Tap a color swatch to copy its HEX code.</p></div>
+   <div class="panel"><h3>CSS Gradient Maker</h3><div class="row"><div class="field"><label>Color 1</label><input type="color" id="grad1" value="#8b5cf6"></div><div class="field"><label>Color 2</label><input type="color" id="grad2" value="#22d3ee"></div></div><div class="field"><label>Direction</label><select id="gradDir"><option value="90deg">Left to right</option><option value="180deg">Top to bottom</option><option value="45deg">Diagonal</option><option value="135deg">Reverse diagonal</option></select></div><div class="gradient-box" id="gradientBox"></div><div class="result" id="cssOut" style="margin-top:12px">background: linear-gradient(90deg, #8b5cf6, #22d3ee);</div><button class="btn" style="margin-top:12px" onclick="copyCSS()">Copy CSS</button></div>
+  </div>
+ </section>
+
+ <section class="view" id="contact">
+  <h1 class="page-title">Contact Us</h1>
+  <p class="sub">Have a question, suggestion or project in mind? Get in touch with BG Studio AI.</p>
+  <div class="workbench">
+   <div class="panel">
+    <h3>Let's connect</h3>
+    <p class="hint">You can contact us directly using the details below.</p>
+    <div class="field">
+     <label>Mobile / WhatsApp</label>
+     <div class="result">+92-317-6329-316</div>
+     <a class="btn" style="display:inline-block;text-decoration:none;margin-top:10px" href="https://wa.me/923176329316" target="_blank" rel="noopener">Message on WhatsApp ↗</a>
+    </div>
+    <div class="field">
+     <label>Email address</label>
+     <div class="result">wa0978187@gmail.com</div>
+     <a class="btn secondary" style="display:inline-block;text-decoration:none;margin-top:10px" href="mailto:wa0978187@gmail.com">Send an email ↗</a>
+    </div>
+   </div>
+   <div class="panel">
+    <h3>Contact details</h3>
+    <div class="tool-icon">✉</div>
+    <h2 style="margin:0 0 8px">BG Studio AI</h2>
+    <p class="hint">Creative tools for creators. For support, collaborations and business inquiries, please use the phone or email contact details.</p>
+    <div class="notice">We aim to make creative work easier with accessible browser-based tools.</div>
+   </div>
+  </div>
+ </section>
+
+</main>
+</div>
+<script>
+let sourceImage=null, originalFileName='image';
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));document.getElementById('crumb').textContent=({home:'Dashboard',image:'Image tools',text:'Text tools',qr:'QR generator',design:'Color & design',contact:'Contact us'})[id];window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function filterCards(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.tool-card').forEach(c=>c.style.display=c.dataset.name.includes(q)?'block':'none')}
+function loadImage(e){let f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Please select a valid image.');return}originalFileName=f.name.replace(/\.[^.]+$/,'');let url=URL.createObjectURL(f);sourceImage=new Image();sourceImage.onload=()=>{document.getElementById('imgPreview').innerHTML='';document.getElementById('imgPreview').appendChild(sourceImage);document.getElementById('resizeW').value=sourceImage.naturalWidth;document.getElementById('resizeH').value=sourceImage.naturalHeight;document.getElementById('imgStatus').textContent=`Loaded: ${sourceImage.naturalWidth} × ${sourceImage.naturalHeight}px`};sourceImage.src=url}
+document.getElementById('imgAction').addEventListener('change',e=>{let v=e.target.value;['compress','resize','filter'].forEach(x=>document.getElementById(x+'Fields').style.display=x===v?'block':'none')});
+document.getElementById('keepRatio').addEventListener('change',e=>{if(e.target.checked&&sourceImage)document.getElementById('resizeH').value=Math.round(+document.getElementById('resizeW').value*sourceImage.naturalHeight/sourceImage.naturalWidth)});
+document.getElementById('resizeW').addEventListener('input',()=>{if(document.getElementById('keepRatio').checked&&sourceImage)document.getElementById('resizeH').value=Math.round(+document.getElementById('resizeW').value*sourceImage.naturalHeight/sourceImage.naturalWidth)});
+function processImage(){if(!sourceImage){alert('Please upload an image first.');return}let action=document.getElementById('imgAction').value,w=sourceImage.naturalWidth,h=sourceImage.naturalHeight,quality=+document.getElementById('quality').value/100,filter='none';if(action==='resize'){w=+document.getElementById('resizeW').value;h=+document.getElementById('resizeH').value;if(!w||!h||w<1||h<1||w>8000||h>8000){alert('Enter valid dimensions from 1 to 8000 px.');return}}if(action==='filter')filter=`brightness(${bright.value}%) contrast(${contrast.value}%) saturate(${sat.value}%)`;let c=document.createElement('canvas');c.width=w;c.height=h;let ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.filter=filter;ctx.drawImage(sourceImage,0,0,w,h);ctx.filter='none';let mime='image/jpeg';c.toBlob(blob=>{if(!blob){alert('Could not process this image.');return}let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=originalFileName+'-bgstudio.jpg';a.click();URL.revokeObjectURL(a.href);document.getElementById('imgStatus').textContent=`Done! Exported ${w} × ${h}px · ${(blob.size/1024).toFixed(1)} KB`},mime,quality)}
+function countText(){let t=textInput.value,words=t.trim()?t.trim().split(/\s+/).length:0;wordCount.textContent='Words: '+words;charCount.textContent='Characters: '+t.length;readTime.textContent='Reading: '+(words?Math.max(1,Math.ceil(words/200)):0)+' min'}
+function convertCase(){let t=textInput.value,m=caseMode.value;if(m==='upper')t=t.toUpperCase();if(m==='lower')t=t.toLowerCase();if(m==='title')t=t.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());if(m==='sentence')t=t.toLowerCase().replace(/(^\s*\w|[.!?]\s+\w)/g,c=>c.toUpperCase());textInput.value=t;countText()}
+async function copyText(){try{await navigator.clipboard.writeText(textInput.value);alert('Text copied.')}catch(e){alert('Copy is unavailable in this browser context. Select the text and copy manually.')}}
+function makePassword(){let n=Math.max(8,Math.min(64,+passLength.value||16)),chars='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789'+(passSymbols.checked?'!@#$%^&*()-_=+[]{}?':'');let arr=new Uint32Array(n);crypto.getRandomValues(arr);passwordOut.textContent=Array.from(arr,x=>chars[x%chars.length]).join('')}
+async function copyPassword(){try{await navigator.clipboard.writeText(passwordOut.textContent);alert('Password copied.')}catch(e){alert('Select and copy the password manually.')}}
+function makeQR(){let value=qrText.value.trim();if(!value){alert('Enter text or a URL first.');return}let box=document.getElementById('qrOutput');box.innerHTML='';if(!window.QRCode){box.textContent='QR library could not load. Check your internet connection and refresh.';return}new QRCode(box,{text:value,width:220,height:220,colorDark:'#090b12',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.H})}
+function downloadQR(){let box=document.getElementById('qrOutput'),img=box.querySelector('img'),canvas=box.querySelector('canvas'),url=img?img.src:(canvas?canvas.toDataURL('image/png'):null);if(!url){alert('Generate a QR code first.');return}let a=document.createElement('a');a.href=url;a.download='bg-studio-qr.png';a.click()}
+function makePalette(){let colors=Array.from({length:5},()=> '#'+Math.floor(Math.random()*16777215).toString(16).padStart(6,'0').toUpperCase());swatches.innerHTML=colors.map(c=>`<div class="swatch" style="background:${c}" onclick="copyColor('${c}')">${c}</div>`).join('')}
+async function copyColor(c){try{await navigator.clipboard.writeText(c);alert(c+' copied.')}catch(e){alert(c)}}
+function updateGradient(){let g=`linear-gradient(${gradDir.value}, ${grad1.value}, ${grad2.value})`;gradientBox.style.background=g;cssOut.textContent='background: '+g+';'}
+[grad1,grad2,gradDir].forEach(el=>el.addEventListener('input',updateGradient));
+async function copyCSS(){try{await navigator.clipboard.writeText(cssOut.textContent);alert('CSS copied.')}catch(e){alert('Select and copy the CSS manually.')}}
+updateGradient();countText();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</body>
+</html>
